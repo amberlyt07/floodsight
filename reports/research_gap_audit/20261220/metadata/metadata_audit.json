@@ -1,0 +1,1310 @@
+{
+  "summary": {
+    "status": "metadata_incomplete",
+    "videos": 21,
+    "source_videos": 20,
+    "paired_frames": 3749,
+    "test_frames": 560,
+    "weather_eligible_videos": 0,
+    "frames_with_capture_tag_candidates": 110,
+    "unreadable_images": 1,
+    "source": "https://doi.org/10.17632/3kzr8mt8s2.3",
+    "known_location": "Parepare, South Sulawesi, Indonesia (dataset-level only)",
+    "original_account": "@ParepareInformasi (dataset paper)",
+    "rule": "No filename date, file creation date or city centroid is accepted as verified recording metadata.",
+    "splits": {
+      "train": [
+        "2023033002",
+        "2022111806",
+        "2023020108",
+        "2022111805",
+        "2023020103",
+        "2023020107",
+        "2023020201",
+        "2023033001",
+        "2022112001",
+        "2023020106",
+        "2023032401",
+        "2023020104",
+        "2022111802",
+        "2023020105",
+        "2022111803"
+      ],
+      "val": [
+        "2023020202",
+        "2023020101",
+        "2023020102"
+      ],
+      "test": [
+        "2022111801",
+        "2022111804",
+        "2023033003"
+      ]
+    }
+  },
+  "videos": [
+    {
+      "video_id": "2022111801",
+      "split": "test",
+      "paired_frames": 300,
+      "raw_images": 300,
+      "source_video_present": true,
+      "source_video_sha256": "2149695907b777a78a2b01e81bfc72d1100bd6f712461cc28ba4f5395cd3e175",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 897,
+      "video_fps": 30.0,
+      "width": 720,
+      "height": 1280,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022111802",
+      "split": "train",
+      "paired_frames": 134,
+      "raw_images": 134,
+      "source_video_present": true,
+      "source_video_sha256": "8363a60e61960db0a5cc70e33f5e4def84868d5c3d821024831cd624562fc5b0",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 416,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3775807480,
+        "modification_seconds_since_1904": 3775807492,
+        "creation_time_candidate": "2023-08-25T11:24:40+00:00",
+        "modification_time_candidate": "2023-08-25T11:24:52+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022111803",
+      "split": "train",
+      "paired_frames": 251,
+      "raw_images": 251,
+      "source_video_present": true,
+      "source_video_sha256": "84b5f291edad854886c4ba621e75d089986c954059fbe8601339dfc84bf0cfe7",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 747,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022111804",
+      "split": "test",
+      "paired_frames": 108,
+      "raw_images": 108,
+      "source_video_present": true,
+      "source_video_sha256": "7aa3a42b10a4901dd9c70d9fcb43894f0461a278e3f39049d2ee599dd3d1e44f",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 320,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022111805",
+      "split": "train",
+      "paired_frames": 300,
+      "raw_images": 300,
+      "source_video_present": true,
+      "source_video_sha256": "3957c65764fd13ff0e292d1f08f8d53c9deea7ffd88ba6bac503fc2881fff82d",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 1804,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3775868093,
+        "modification_seconds_since_1904": 3775868112,
+        "creation_time_candidate": "2023-08-26T04:14:53+00:00",
+        "modification_time_candidate": "2023-08-26T04:15:12+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022111806",
+      "split": "train",
+      "paired_frames": 188,
+      "raw_images": 188,
+      "source_video_present": true,
+      "source_video_sha256": "9bb70d1e0238534ecdd4cbbdac2dfc8bce767dc9dd729ad5f186f2a8ac7dabf5",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 591,
+      "video_fps": 29.97002997002997,
+      "width": 1280,
+      "height": 720,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3774119561,
+        "modification_seconds_since_1904": 3774119570,
+        "creation_time_candidate": "2023-08-05T22:32:41+00:00",
+        "modification_time_candidate": "2023-08-05T22:32:50+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2022112001",
+      "split": "train",
+      "paired_frames": 299,
+      "raw_images": 299,
+      "source_video_present": true,
+      "source_video_sha256": "973c488248663c51cc9ab12ed8478c3d8fe201fb2862390de320ad977ed784d5",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 1180,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3775867232,
+        "modification_seconds_since_1904": 3775867312,
+        "creation_time_candidate": "2023-08-26T04:00:32+00:00",
+        "modification_time_candidate": "2023-08-26T04:01:52+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020101",
+      "split": "val",
+      "paired_frames": 173,
+      "raw_images": 173,
+      "source_video_present": true,
+      "source_video_sha256": "b36d3b3e9caee4247179412b584aa7b2447b7f97f20f24af3c1a468ca4ba9972",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 522,
+      "video_fps": 30.0,
+      "width": 720,
+      "height": 1280,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020102",
+      "split": "val",
+      "paired_frames": 101,
+      "raw_images": 101,
+      "source_video_present": true,
+      "source_video_sha256": "382152681b229ef20ca80157293a70e92ac87718d84e2f419c09ab56e540483c",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 303,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020103",
+      "split": "train",
+      "paired_frames": 95,
+      "raw_images": 95,
+      "source_video_present": true,
+      "source_video_sha256": "532b17533c735e03501e9532542f42e71ca686fa14d2b3184ac54879aa860221",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 279,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020104",
+      "split": "train",
+      "paired_frames": 121,
+      "raw_images": 121,
+      "source_video_present": true,
+      "source_video_sha256": "6c6f7d150c616173a490883529b242464e834764501130763e597553db9c3b38",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 419,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020105",
+      "split": "train",
+      "paired_frames": 212,
+      "raw_images": 212,
+      "source_video_present": true,
+      "source_video_sha256": "3456136b7886b98317d097d771b1ebb0571072668ff765d27838ac4a2aca2b67",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 632,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020106",
+      "split": "train",
+      "paired_frames": 77,
+      "raw_images": 77,
+      "source_video_present": true,
+      "source_video_sha256": "031252c5e247ad32c22e517a32bc89fc9553c2e57410052003b63461ad584f34",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 494,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020107",
+      "split": "train",
+      "paired_frames": 175,
+      "raw_images": 175,
+      "source_video_present": true,
+      "source_video_sha256": "c3a28f93828aa940e3427e5d074c614bef6e33d6684dc19524c510f7632d3e7f",
+      "capture_tag_candidates": [],
+      "unreadable_images": [
+        {
+          "file": "2023020107_020.png",
+          "error": "Truncated File Read"
+        }
+      ],
+      "video_frame_count": 1007,
+      "video_fps": 29.97002997002997,
+      "width": 1280,
+      "height": 720,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3774032588,
+        "modification_seconds_since_1904": 3774032610,
+        "creation_time_candidate": "2023-08-04T22:23:08+00:00",
+        "modification_time_candidate": "2023-08-04T22:23:30+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020108",
+      "split": "train",
+      "paired_frames": 110,
+      "raw_images": 110,
+      "source_video_present": true,
+      "source_video_sha256": "0ff43dcecb0ea6044e18968e0ce984261d25f36f888c737f7746539bdf7158bb",
+      "capture_tag_candidates": [
+        {
+          "file": "2023020108_000.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:21:58"
+          }
+        },
+        {
+          "file": "2023020108_002.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:01"
+          }
+        },
+        {
+          "file": "2023020108_003.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:02"
+          }
+        },
+        {
+          "file": "2023020108_004.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:03"
+          }
+        },
+        {
+          "file": "2023020108_005.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:04"
+          }
+        },
+        {
+          "file": "2023020108_006.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:05"
+          }
+        },
+        {
+          "file": "2023020108_007.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:06"
+          }
+        },
+        {
+          "file": "2023020108_008.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:07"
+          }
+        },
+        {
+          "file": "2023020108_009.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:08"
+          }
+        },
+        {
+          "file": "2023020108_010.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:10"
+          }
+        },
+        {
+          "file": "2023020108_011.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:11"
+          }
+        },
+        {
+          "file": "2023020108_012.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:12"
+          }
+        },
+        {
+          "file": "2023020108_013.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:15"
+          }
+        },
+        {
+          "file": "2023020108_014.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:16"
+          }
+        },
+        {
+          "file": "2023020108_015.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:17"
+          }
+        },
+        {
+          "file": "2023020108_016.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:18"
+          }
+        },
+        {
+          "file": "2023020108_017.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:20"
+          }
+        },
+        {
+          "file": "2023020108_018.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:21"
+          }
+        },
+        {
+          "file": "2023020108_019.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:22"
+          }
+        },
+        {
+          "file": "2023020108_020.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:23"
+          }
+        },
+        {
+          "file": "2023020108_031.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:36"
+          }
+        },
+        {
+          "file": "2023020108_032.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:37"
+          }
+        },
+        {
+          "file": "2023020108_033.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:38"
+          }
+        },
+        {
+          "file": "2023020108_034.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:39"
+          }
+        },
+        {
+          "file": "2023020108_035.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:40"
+          }
+        },
+        {
+          "file": "2023020108_036.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:41"
+          }
+        },
+        {
+          "file": "2023020108_037.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:41"
+          }
+        },
+        {
+          "file": "2023020108_038.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:42"
+          }
+        },
+        {
+          "file": "2023020108_039.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:43"
+          }
+        },
+        {
+          "file": "2023020108_040.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:44"
+          }
+        },
+        {
+          "file": "2023020108_041.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:45"
+          }
+        },
+        {
+          "file": "2023020108_042.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:46"
+          }
+        },
+        {
+          "file": "2023020108_043.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:47"
+          }
+        },
+        {
+          "file": "2023020108_044.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:48"
+          }
+        },
+        {
+          "file": "2023020108_045.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:49"
+          }
+        },
+        {
+          "file": "2023020108_046.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:50"
+          }
+        },
+        {
+          "file": "2023020108_047.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:51"
+          }
+        },
+        {
+          "file": "2023020108_048.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:52"
+          }
+        },
+        {
+          "file": "2023020108_049.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:53"
+          }
+        },
+        {
+          "file": "2023020108_050.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:54"
+          }
+        },
+        {
+          "file": "2023020108_051.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:55"
+          }
+        },
+        {
+          "file": "2023020108_052.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:55"
+          }
+        },
+        {
+          "file": "2023020108_053.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:56"
+          }
+        },
+        {
+          "file": "2023020108_054.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:58"
+          }
+        },
+        {
+          "file": "2023020108_055.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:22:59"
+          }
+        },
+        {
+          "file": "2023020108_056.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:00"
+          }
+        },
+        {
+          "file": "2023020108_057.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:01"
+          }
+        },
+        {
+          "file": "2023020108_058.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:02"
+          }
+        },
+        {
+          "file": "2023020108_059.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:03"
+          }
+        },
+        {
+          "file": "2023020108_060.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:04"
+          }
+        },
+        {
+          "file": "2023020108_061.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:05"
+          }
+        },
+        {
+          "file": "2023020108_062.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:06"
+          }
+        },
+        {
+          "file": "2023020108_063.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:07"
+          }
+        },
+        {
+          "file": "2023020108_064.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:08"
+          }
+        },
+        {
+          "file": "2023020108_065.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:09"
+          }
+        },
+        {
+          "file": "2023020108_066.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:10"
+          }
+        },
+        {
+          "file": "2023020108_067.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:11"
+          }
+        },
+        {
+          "file": "2023020108_068.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:15"
+          }
+        },
+        {
+          "file": "2023020108_069.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:16"
+          }
+        },
+        {
+          "file": "2023020108_070.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:17"
+          }
+        },
+        {
+          "file": "2023020108_071.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:18"
+          }
+        },
+        {
+          "file": "2023020108_072.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:19"
+          }
+        },
+        {
+          "file": "2023020108_073.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:20"
+          }
+        },
+        {
+          "file": "2023020108_074.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:21"
+          }
+        },
+        {
+          "file": "2023020108_075.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:22"
+          }
+        },
+        {
+          "file": "2023020108_076.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:23"
+          }
+        },
+        {
+          "file": "2023020108_077.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:26"
+          }
+        },
+        {
+          "file": "2023020108_078.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:27"
+          }
+        },
+        {
+          "file": "2023020108_079.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:28"
+          }
+        },
+        {
+          "file": "2023020108_080.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:29"
+          }
+        },
+        {
+          "file": "2023020108_081.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:45"
+          }
+        },
+        {
+          "file": "2023020108_082.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:47"
+          }
+        },
+        {
+          "file": "2023020108_083.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:47"
+          }
+        },
+        {
+          "file": "2023020108_084.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:48"
+          }
+        },
+        {
+          "file": "2023020108_085.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:49"
+          }
+        },
+        {
+          "file": "2023020108_086.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:50"
+          }
+        },
+        {
+          "file": "2023020108_087.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:51"
+          }
+        },
+        {
+          "file": "2023020108_088.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:52"
+          }
+        },
+        {
+          "file": "2023020108_089.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:53"
+          }
+        },
+        {
+          "file": "2023020108_090.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:54"
+          }
+        },
+        {
+          "file": "2023020108_091.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:55"
+          }
+        },
+        {
+          "file": "2023020108_092.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:56"
+          }
+        },
+        {
+          "file": "2023020108_093.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:57"
+          }
+        },
+        {
+          "file": "2023020108_094.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:58"
+          }
+        },
+        {
+          "file": "2023020108_095.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:23:59"
+          }
+        },
+        {
+          "file": "2023020108_096.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:00"
+          }
+        },
+        {
+          "file": "2023020108_097.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:01"
+          }
+        },
+        {
+          "file": "2023020108_098.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:02"
+          }
+        },
+        {
+          "file": "2023020108_099.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:05"
+          }
+        },
+        {
+          "file": "2023020108_100.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:12"
+          }
+        },
+        {
+          "file": "2023020108_101.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:13"
+          }
+        },
+        {
+          "file": "2023020108_102.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:14"
+          }
+        },
+        {
+          "file": "2023020108_103.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:15"
+          }
+        },
+        {
+          "file": "2023020108_104.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:16"
+          }
+        },
+        {
+          "file": "2023020108_105.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:17"
+          }
+        },
+        {
+          "file": "2023020108_106.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:19"
+          }
+        },
+        {
+          "file": "2023020108_107.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:20"
+          }
+        },
+        {
+          "file": "2023020108_108.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:21"
+          }
+        },
+        {
+          "file": "2023020108_109.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:22"
+          }
+        },
+        {
+          "file": "2023020108_110.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:23"
+          }
+        },
+        {
+          "file": "2023020108_111.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:24"
+          }
+        },
+        {
+          "file": "2023020108_112.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:25"
+          }
+        },
+        {
+          "file": "2023020108_113.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:26"
+          }
+        },
+        {
+          "file": "2023020108_114.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:38"
+          }
+        },
+        {
+          "file": "2023020108_115.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:41"
+          }
+        },
+        {
+          "file": "2023020108_116.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:42"
+          }
+        },
+        {
+          "file": "2023020108_117.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:44"
+          }
+        },
+        {
+          "file": "2023020108_118.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:45"
+          }
+        },
+        {
+          "file": "2023020108_119.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:46"
+          }
+        },
+        {
+          "file": "2023020108_120.jpg",
+          "tags": {
+            "DateTime": "2023:08:06 08:24:47"
+          }
+        }
+      ],
+      "unreadable_images": [],
+      "video_frame_count": 361,
+      "video_fps": 29.97002997002997,
+      "width": 1280,
+      "height": 720,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3774034824,
+        "modification_seconds_since_1904": 3774034833,
+        "creation_time_candidate": "2023-08-04T23:00:24+00:00",
+        "modification_time_candidate": "2023-08-04T23:00:33+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020201",
+      "split": "train",
+      "paired_frames": 220,
+      "raw_images": 220,
+      "source_video_present": false,
+      "source_video_sha256": "",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023020202",
+      "split": "val",
+      "paired_frames": 130,
+      "raw_images": 130,
+      "source_video_present": true,
+      "source_video_sha256": "fdca09e285b7fb0b97d2ce143f4a1323515cd52d803f9c41ab962e666b69efe0",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 612,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023032401",
+      "split": "train",
+      "paired_frames": 271,
+      "raw_images": 271,
+      "source_video_present": true,
+      "source_video_sha256": "ed9bfdd5e68979b507a90619fea4bd539b8a89764ed7c261ac8988d964890833",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 808,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3775870804,
+        "modification_seconds_since_1904": 3775870826,
+        "creation_time_candidate": "2023-08-26T05:00:04+00:00",
+        "modification_time_candidate": "2023-08-26T05:00:26+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023033001",
+      "split": "train",
+      "paired_frames": 120,
+      "raw_images": 120,
+      "source_video_present": true,
+      "source_video_sha256": "7e49a25bc5f70d4361855f714d5d208373c56c2e532a11cdb626b1efe47722e5",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 356,
+      "video_fps": 30.0,
+      "width": 480,
+      "height": 854,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023033002",
+      "split": "train",
+      "paired_frames": 212,
+      "raw_images": 212,
+      "source_video_present": true,
+      "source_video_sha256": "00f90288bbf7083d9c82c0fa5120af3508a181c4962d5af5968a6eb1c549486d",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 650,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 3775870999,
+        "modification_seconds_since_1904": 3775871008,
+        "creation_time_candidate": "2023-08-26T05:03:19+00:00",
+        "modification_time_candidate": "2023-08-26T05:03:28+00:00",
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    },
+    {
+      "video_id": "2023033003",
+      "split": "test",
+      "paired_frames": 152,
+      "raw_images": 152,
+      "source_video_present": true,
+      "source_video_sha256": "6060d01b045091f07f91c3629d49990cb6705ad10528c26a25d7dbbc1f2cd878",
+      "capture_tag_candidates": [],
+      "unreadable_images": [],
+      "video_frame_count": 583,
+      "video_fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "container_metadata": {
+        "version": 0,
+        "creation_seconds_since_1904": 0,
+        "modification_seconds_since_1904": 0,
+        "creation_time_candidate": null,
+        "modification_time_candidate": null,
+        "interpretation": "Container/encoding evidence only; not verified capture time"
+      },
+      "weather_eligible": false,
+      "blocking_fields": [
+        "recording_location",
+        "capture_time_and_timezone",
+        "verified_event_id",
+        "source_frame_timing"
+      ]
+    }
+  ]
+}

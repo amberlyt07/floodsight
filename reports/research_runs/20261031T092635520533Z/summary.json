@@ -1,0 +1,299 @@
+{
+  "created_at": "20261031T092635520533Z",
+  "status": "partial",
+  "run_dir": "/Users/amberlyteoh/Desktop/floodsight/reports/research_runs/20261031T092635520533Z",
+  "pending": [
+    "A flood-capable untouched segmentation baseline is required for a meaningful domain-adaptation comparison.",
+    "Verified per-video location, recording time, sampling interval and event metadata are needed for genuine fusion training."
+  ],
+  "segmentation": {
+    "status": "unsupported_baseline_diagnostic",
+    "metrics": {
+      "untouched_pretrained": {
+        "n_images": 560,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 351687476,
+        "tn": 284251084
+      },
+      "fine_tuned": {
+        "n_images": 560,
+        "iou": 0.584990646298115,
+        "precision": 0.9033207494645695,
+        "recall": 0.624062910901041,
+        "f1": 0.7381629004113207,
+        "tp": 219475110,
+        "fp": 23489651,
+        "fn": 132212366,
+        "tn": 260761433
+      }
+    },
+    "artifacts": {
+      "untouched_pretrained": {
+        "path": "/Users/amberlyteoh/Desktop/floodsight/yolov8n-seg.pt",
+        "sha256": "a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c",
+        "class_ids": []
+      },
+      "fine_tuned": {
+        "path": "/Users/amberlyteoh/Desktop/floodsight/models/flood_yolov8n_seg_pretrained.pt",
+        "sha256": "525189217be51d666bf15199c0555f5f7f8c023332b2e8372b577742adc4a051",
+        "class_ids": [
+          0
+        ]
+      }
+    },
+    "baseline_labels": {
+      "0": "person",
+      "1": "bicycle",
+      "2": "car",
+      "3": "motorcycle",
+      "4": "airplane",
+      "5": "bus",
+      "6": "train",
+      "7": "truck",
+      "8": "boat",
+      "9": "traffic light",
+      "10": "fire hydrant",
+      "11": "stop sign",
+      "12": "parking meter",
+      "13": "bench",
+      "14": "bird",
+      "15": "cat",
+      "16": "dog",
+      "17": "horse",
+      "18": "sheep",
+      "19": "cow",
+      "20": "elephant",
+      "21": "bear",
+      "22": "zebra",
+      "23": "giraffe",
+      "24": "backpack",
+      "25": "umbrella",
+      "26": "handbag",
+      "27": "tie",
+      "28": "suitcase",
+      "29": "frisbee",
+      "30": "skis",
+      "31": "snowboard",
+      "32": "sports ball",
+      "33": "kite",
+      "34": "baseball bat",
+      "35": "baseball glove",
+      "36": "skateboard",
+      "37": "surfboard",
+      "38": "tennis racket",
+      "39": "bottle",
+      "40": "wine glass",
+      "41": "cup",
+      "42": "fork",
+      "43": "knife",
+      "44": "spoon",
+      "45": "bowl",
+      "46": "banana",
+      "47": "apple",
+      "48": "sandwich",
+      "49": "orange",
+      "50": "broccoli",
+      "51": "carrot",
+      "52": "hot dog",
+      "53": "pizza",
+      "54": "donut",
+      "55": "cake",
+      "56": "chair",
+      "57": "couch",
+      "58": "potted plant",
+      "59": "bed",
+      "60": "dining table",
+      "61": "toilet",
+      "62": "tv",
+      "63": "laptop",
+      "64": "mouse",
+      "65": "remote",
+      "66": "keyboard",
+      "67": "cell phone",
+      "68": "microwave",
+      "69": "oven",
+      "70": "toaster",
+      "71": "sink",
+      "72": "refrigerator",
+      "73": "book",
+      "74": "clock",
+      "75": "vase",
+      "76": "scissors",
+      "77": "teddy bear",
+      "78": "hair drier",
+      "79": "toothbrush"
+    },
+    "n_frames": 560,
+    "image_size": 640,
+    "confidence": 0.25,
+    "split": "Existing seeded video-level segmentation test partition; event identities are unverified until metadata is supplied.",
+    "conclusion": "The untouched checkpoint has no flood class, so its flood mask is empty. Zero overlap is a label-space diagnostic, not evidence of the benefit of domain adaptation. A flood-capable untouched baseline is still required for a meaningful research comparison."
+  },
+  "classifier": {
+    "status": "simulated",
+    "metrics": {
+      "visual_only": {
+        "best_params": {
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "n_estimators": 100
+        },
+        "cv_f1_macro": 0.980953526830987,
+        "test_accuracy": 0.9964285714285714,
+        "test_f1_macro": 0.9952266874060466,
+        "test_precision_macro": 0.9922177237966712,
+        "test_recall_macro": 0.998286203941731,
+        "per_class": {
+          "low": {
+            "precision": 0.9894736842105263,
+            "recall": 1.0,
+            "f1-score": 0.9947089947089947,
+            "support": 94.0
+          },
+          "medium": {
+            "precision": 0.9871794871794872,
+            "recall": 1.0,
+            "f1-score": 0.9935483870967742,
+            "support": 77.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 0.9948586118251928,
+            "f1-score": 0.9974226804123711,
+            "support": 389.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            94,
+            0,
+            0
+          ],
+          [
+            0,
+            77,
+            0
+          ],
+          [
+            1,
+            1,
+            387
+          ]
+        ],
+        "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+        "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+      },
+      "weather_only": {
+        "best_params": {
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "n_estimators": 100
+        },
+        "cv_f1_macro": 0.272239081067238,
+        "test_accuracy": 0.3607142857142857,
+        "test_f1_macro": 0.2596433300658653,
+        "test_precision_macro": 0.4026548672566372,
+        "test_recall_macro": 0.4258783204798629,
+        "per_class": {
+          "low": {
+            "precision": 0.2079646017699115,
+            "recall": 1.0,
+            "f1-score": 0.3443223443223443,
+            "support": 94.0
+          },
+          "medium": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 77.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 0.2776349614395887,
+            "f1-score": 0.4346076458752515,
+            "support": 389.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            94,
+            0,
+            0
+          ],
+          [
+            77,
+            0,
+            0
+          ],
+          [
+            281,
+            0,
+            108
+          ]
+        ],
+        "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+        "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+      },
+      "fused": {
+        "best_params": {
+          "learning_rate": 0.1,
+          "max_depth": 5,
+          "n_estimators": 300
+        },
+        "cv_f1_macro": 0.9218928137936475,
+        "test_accuracy": 0.9964285714285714,
+        "test_f1_macro": 0.9948673891972861,
+        "test_precision_macro": 0.9915611814345991,
+        "test_recall_macro": 0.998286203941731,
+        "per_class": {
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 94.0
+          },
+          "medium": {
+            "precision": 0.9746835443037974,
+            "recall": 1.0,
+            "f1-score": 0.9871794871794872,
+            "support": 77.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 0.9948586118251928,
+            "f1-score": 0.9974226804123711,
+            "support": 389.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            94,
+            0,
+            0
+          ],
+          [
+            0,
+            77,
+            0
+          ],
+          [
+            0,
+            2,
+            387
+          ]
+        ],
+        "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+        "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+      }
+    },
+    "conclusion": "Combined features reduce held-out macro F1. Proxy/unverified weather: this does not test genuine event-weather fusion.",
+    "weather_provenance": "proxy/simulation or unverified",
+    "experiment_dir": "/Users/amberlyteoh/Desktop/floodsight/reports/research_runs/20261031T092635520533Z/classifier",
+    "fusion_delta_macro_f1": -0.00035929820876046126
+  }
+}

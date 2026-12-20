@@ -1,0 +1,180 @@
+# FloodSight central configuration.
+# All paths, model choices, thresholds, and hyperparameters live here —
+# no magic numbers in src/ code.
+
+seed: 42
+
+paths:
+  raw_dataset_dir: "data/raw"          # Mendeley flood video dataset goes here (manual download)
+  processed_dir: "data/processed"      # extracted frames, YOLO-seg labels, splits
+  weather_cache_dir: "data/weather"    # cached Open-Meteo pulls
+  models_dir: "models"
+  reports_dir: "reports"
+
+# ---------------------------------------------------------------------------
+# Phase 1 — data pipeline
+# ---------------------------------------------------------------------------
+data:
+  frame_sample_rate_hz: 2.0            # frames extracted per second of video
+  image_size: 640                      # YOLO input resolution
+
+  # Flood colour confirmed by scanning annotation masks from all 21 videos
+  # (2026-08-11): RGB (51, 221, 255) is present in every video with no
+  # variation. Binary conversion only needs this one colour — any pixel not
+  # matching it (buildings/sky/plants/people/vehicles, and their few
+  # inconsistent per-video colour variants — see note below) becomes
+  # "non-flood". This sidesteps the dataset's palette inconsistencies since
+  # they only affect classes we collapse away anyway.
+  flood_color_rgb: [51, 221, 255]
+  flood_color_tolerance: 0             # exact match; anti-aliased edge pixels default to non-flood
+
+  # NOT used by the converter — informational only, and NOT fully consistent
+  # across videos (e.g. video 2023020107 uses (36,179,83) where others use
+  # (102,255,102) for what looks like the same "plants" class; a couple of
+  # videos have an extra rare colour (245,147,49) alongside the more common
+  # (92,179,162)/(255,96,55) for people/vehicles). None of this matters for
+  # the binary flood/non-flood task.
+  other_class_colors_observed:
+    buildings: [250, 50, 83]
+    sky: [61, 61, 245]
+    plants: [102, 255, 102]
+    people_or_vehicles_a: [92, 179, 162]
+    people_or_vehicles_b: [255, 96, 55]
+
+  # Known dataset gotchas (Phase 1 handles these explicitly):
+  #  - images/2023020107/*.png are PNG, not JPG like every other video's images
+  #  - 185 annotation frames (175 in 2023020107 due to the extension mismatch
+  #    above, 10 "(1)"-suffixed duplicates in 2023033002 with no image at all)
+  #    are skipped with a logged warning; net usable pairs: 3749
+  #  - ~10% of frames have a mask resolution that differs slightly from its
+  #    image (e.g. image 1280x720 vs mask 640x352). Harmless for training
+  #    since YOLO-seg labels are normalised (0-1) coordinates, but the
+  #    conversion-check visualiser resamples the mask to the image's size
+  #    before overlaying so the preview images render correctly.
+  min_contour_area_px: 20              # drop tiny anti-aliasing-noise contours when converting to polygons
+
+  # Consecutive video frames are highly redundant (near-duplicate flood
+  # scenes). CPU-only training (see segmentation.device note) made the full
+  # 2785-frame train set too slow (~18 min/epoch), so we keep only every
+  # Nth frame per video for TRAIN and VAL (cuts redundancy, not information
+  # diversity across scenes). TEST is left full/unsampled for a more
+  # rigorous held-out metric — evaluation is inference-only and cheap
+  # regardless. Decision made 2026-08-11; revisit if training on GPU later.
+  frame_subsample_stride: 4
+
+  split:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+    split_by: "video"                  # ensures no frame leakage across splits
+
+  augmentation:
+    horizontal_flip_prob: 0.5
+    brightness_contrast_prob: 0.3
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+
+# ---------------------------------------------------------------------------
+# Phase 2 — segmentation
+# ---------------------------------------------------------------------------
+segmentation:
+  model_size: "yolov8n-seg"            # yolov8[n|s|m|l|x]-seg
+  pretrained_weights: "yolov8n-seg.pt"
+  epochs: 20                           # reduced from 50 for CPU-only training time (see device note)
+  batch_size: 16
+  # MPS crashes on this Mac (torch 2.5.1 / ultralytics 8.4.117): a
+  # .view()/stride RuntimeError during the segmentation loss backward pass,
+  # confirmed 2026-08-11, persists after upgrading ultralytics — a PyTorch
+  # MPS backend limitation, not fixable via config. Forced to "cpu".
+  device: "cpu"                        # "auto" -> mps if available, else cpu | "cpu" | "0" (cuda index)
+  patience: 15                         # early stopping
+
+  # Hypothesis 1 ("fine-tuning helps") comparison. COCO-pretrained YOLOv8-seg
+  # has no water/flood class, so a literal zero-shot COCO baseline can't
+  # produce a flood mask (trivial IoU=0 — not a meaningful comparison). We
+  # instead compare two variants trained identically on our flood data:
+  #   scratch    - random-initialised weights (no COCO transfer learning)
+  #   pretrained - COCO-pretrained weights, fine-tuned on flood data
+  # This is a transfer-learning experiment, a documented departure from the
+  # proposal's untouched-pretrained-baseline comparison. Results must not be
+  # presented as a direct evaluation of that original baseline.
+  variants:
+    scratch:
+      weights_name: "flood_yolov8n_seg_scratch.pt"
+    pretrained:
+      weights_name: "flood_yolov8n_seg_pretrained.pt"
+
+# ---------------------------------------------------------------------------
+# Phase 3 — features + weather
+# ---------------------------------------------------------------------------
+features:
+  rolling_mean_window: 5               # frames, for smoothing coverage %
+
+weather:
+  # Live/inference location (configurable to any deployment site).
+  live_lat: 3.0733
+  live_lon: 101.5185                   # Shah Alam, Selangor
+  # Training-time proxy: the amateur dataset has no reliable geo/timestamp,
+  # so real weather cannot be joined per-video. We pull a representative
+  # historical window for a Klang Valley location instead, and this is
+  # explicitly logged wherever it is used (see src/features/weather.py).
+  training_proxy:
+    enabled: false
+    lat: 3.0733
+    lon: 101.5185
+    start_date: "2023-01-01"
+    end_date: "2023-03-31"
+    # Rainfall is assigned per video by rank-matching mean flood coverage to a
+    # precipitation value from this window's NONZERO-precipitation hours only
+    # (701/2160 hours had rain) — every video is a real flood event, so most
+    # of them landing on a 0mm/hr reading (the majority outcome of a mostly-dry
+    # 3-month window) would be an implausible proxy. See src/features/weather.py.
+  api_base_url: "https://api.open-meteo.com/v1/forecast"
+  archive_base_url: "https://archive-api.open-meteo.com/v1/archive"
+
+# ---------------------------------------------------------------------------
+# Phase 4 — risk classifier
+# ---------------------------------------------------------------------------
+risk_thresholds:
+  # Transparent, editable thresholds used to derive Low/Medium/High labels
+  # from coverage %, rate of change, and rainfall — NOT learned by the model.
+  # A frame's final label is the MAX (worst-case) severity across all three
+  # signals independently thresholded here (src/classifier/labels.py).
+  coverage_pct:
+    medium: 15.0
+    high: 35.0
+  rate_of_change_pct_per_sec:
+    medium: 2.0
+    high: 5.0
+  # Recalibrated 2026-08-13 against the actual Phase 3 proxy rainfall range
+  # (0.1-22.1 mm/hr, see data/processed/features.csv) — the original
+  # placeholders (medium=10, high=25) were set before that data existed and
+  # would have made rainfall's contribution to the fused label negligible
+  # (high would never trigger, medium only for one video), which would have
+  # quietly undermined the "fusion helps" ablation in Phase 4.
+  rainfall_mm_per_hr:
+    medium: 1.0
+    high: 5.0
+
+classifier:
+  cv_folds: 5
+  search_jobs: 1                      # grouped event folds; bounded CPU use
+  model_jobs: 2                       # bound XGBoost threads during tuning
+  class_weighting: true
+  # Small, fast grid for GridSearchCV tuning (cv_folds-fold, scored on macro-F1).
+  param_grid:
+    n_estimators: [100, 300]
+    max_depth: [3, 5]
+    learning_rate: [0.05, 0.1]
+
+# ---------------------------------------------------------------------------
+# Phase 5 — dashboard
+# ---------------------------------------------------------------------------
+dashboard:
+  default_video_source: "upload"       # "upload" | path to a sample video
+  refresh_interval_sec: 2
+  risk_model: "fused"                  # which trained risk_classifier_<variant>.joblib to use live
+  # CPU inference is ~100ms/frame (see Phase 2 notes) — cap how many sampled
+  # frames a single dashboard run processes so a live demo stays responsive.
+  max_frames_to_process: 60
+  conf: 0.25                           # segmentation confidence threshold, matches Phase 2 eval

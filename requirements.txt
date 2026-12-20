@@ -1,0 +1,32 @@
+# Python 3.11
+# Core CV / ML
+ultralytics==8.4.117
+torch==2.5.1
+torchvision==0.20.1
+opencv-python==4.10.0.84
+numpy==1.26.4
+pandas==2.2.3
+
+# Classifier
+xgboost==2.1.2
+scikit-learn==1.5.2
+joblib==1.5.3
+
+# Augmentation
+albumentations==1.4.21
+
+# Weather / HTTP
+requests==2.32.3
+
+# Dashboard
+streamlit==1.40.1
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+websockets==17.4
+
+# Config / plotting / utils
+pyyaml==6.0.2
+matplotlib==3.9.2
+seaborn==0.13.2
+tqdm==4.67.0

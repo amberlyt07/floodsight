@@ -1,0 +1,5 @@
+# Install into .dataset-deps with --no-deps alongside the application environment.
+rasterio==1.4.3
+affine==2.4.0
+cligj==0.7.2
+click-plugins==1.1.1.2

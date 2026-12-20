@@ -1,0 +1,7 @@
+# Install into an isolated target alongside the application's existing torch.
+# .venv/bin/python -m pip install --no-deps --target .research-deps -r requirements-research.txt
+segmentation-models-pytorch==0.2.1
+efficientnet-pytorch==0.6.3
+timm==0.4.12
+pretrainedmodels==0.7.4
+munch==4.0.0

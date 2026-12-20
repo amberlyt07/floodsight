@@ -1,0 +1,101 @@
+{
+  "status": "completed",
+  "created_at": "20261031T092726730300Z",
+  "feature_file": "/Users/amberlyteoh/Desktop/floodsight/data/processed/features.csv",
+  "feature_sha256": "73d7536d6cd4be8e7a419024c1f73f5dcbc536c46193010c44384a10bbf8fcf7",
+  "simulated_weather": true,
+  "weather_provenance": "proxy/simulation or unverified",
+  "weather_alignment": "legacy/unverified",
+  "risk_thresholds": {
+    "coverage_pct": {
+      "medium": 15.0,
+      "high": 35.0
+    },
+    "rate_of_change_pct_per_sec": {
+      "medium": 2.0,
+      "high": 5.0
+    },
+    "rainfall_mm_per_hr": {
+      "medium": 1.0,
+      "high": 5.0
+    }
+  },
+  "features": {
+    "visual_only": [
+      "coverage_roll_mean",
+      "rate_of_change_pct_per_sec"
+    ],
+    "weather_only": [
+      "rainfall_mm_per_hr"
+    ],
+    "fused": [
+      "coverage_roll_mean",
+      "rate_of_change_pct_per_sec",
+      "rainfall_mm_per_hr"
+    ]
+  },
+  "classes": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "seed": 42,
+  "classifier_config": {
+    "cv_folds": 5,
+    "search_jobs": 1,
+    "class_weighting": true,
+    "param_grid": {
+      "n_estimators": [
+        100,
+        300
+      ],
+      "max_depth": [
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.05,
+        0.1
+      ]
+    }
+  },
+  "train_events": [
+    "2022111802",
+    "2022111803",
+    "2022111805",
+    "2022111806",
+    "2022112001",
+    "2023020101",
+    "2023020102",
+    "2023020103",
+    "2023020104",
+    "2023020105",
+    "2023020106",
+    "2023020107",
+    "2023020108",
+    "2023020201",
+    "2023020202",
+    "2023032401",
+    "2023033001",
+    "2023033002"
+  ],
+  "test_events": [
+    "2022111801",
+    "2022111804",
+    "2023033003"
+  ],
+  "event_grouping": "video_id (event identity unverified)",
+  "label_basis": "threshold-derived observed severity; not independently graded outcomes",
+  "rows": {
+    "training_tuning": 3188,
+    "test": 560
+  },
+  "deployment": "Requires explicit activation; simulated experiments cannot be activated.",
+  "model_sha256": {
+    "risk_classifier_fused.joblib": "0b706407a7696b7d42803ca767bd01fbc35d3d01ddd62ff3b4b492c3fa181341",
+    "risk_classifier_weather_only.joblib": "9f48c691a9e2f5d3b5fdb2feab72a166b8fc2fb56af0cb5a7db9de21bec796b4",
+    "risk_classifier_visual_only.joblib": "1f4741b02192e7f3bef46b59c68d83da701195ac00875d302b58c647cfedb5bd"
+  },
+  "fusion_delta_macro_f1": -0.00035929820876046126,
+  "conclusion": "Combined features reduce held-out macro F1. Proxy/unverified weather: this does not test genuine event-weather fusion."
+}

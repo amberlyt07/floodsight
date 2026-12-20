@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-20",
+  "status": "partial_research_progress",
+  "external_baseline": "completed_external_benchmark",
+  "metadata": "blocked_missing_verified_metadata",
+  "source_metadata_verified_videos": 0,
+  "same_architecture_finetuning_ablation": "pending",
+  "tests": {
+    "passed": 42,
+    "warnings": 15
+  },
+  "frontend_build": "passed",
+  "api_external_baseline": "verified",
+  "original_model_unchanged": true,
+  "active_classifier_changed": false,
+  "baseline_metrics": {
+    "published_water_baseline": {
+      "n_images": 560,
+      "tp": 283851595,
+      "fp": 13536448,
+      "fn": 67835881,
+      "tn": 270714636,
+      "iou": 0.7771987987292969,
+      "f1": 0.8746334954592548,
+      "precision": 0.9544822049217359,
+      "recall": 0.8071131739704032
+    },
+    "floodsight_finetuned": {
+      "n_images": 560,
+      "tp": 219475110,
+      "fp": 23489651,
+      "fn": 132212366,
+      "tn": 260761433,
+      "iou": 0.584990646298115,
+      "f1": 0.7381629004113206,
+      "precision": 0.9033207494645695,
+      "recall": 0.624062910901041
+    }
+  },
+  "audit_summary": {
+    "status": "metadata_incomplete",
+    "videos": 21,
+    "source_videos": 20,
+    "paired_frames": 3749,
+    "test_frames": 560,
+    "weather_eligible_videos": 0,
+    "frames_with_capture_tag_candidates": 110,
+    "unreadable_images": 1,
+    "source": "https://doi.org/10.17632/3kzr8mt8s2.3",
+    "known_location": "Parepare, South Sulawesi, Indonesia (dataset-level only)",
+    "original_account": "@ParepareInformasi (dataset paper)",
+    "rule": "No filename date, file creation date or city centroid is accepted as verified recording metadata.",
+    "splits": {
+      "train": [
+        "2023033002",
+        "2022111806",
+        "2023020108",
+        "2022111805",
+        "2023020103",
+        "2023020107",
+        "2023020201",
+        "2023033001",
+        "2022112001",
+        "2023020106",
+        "2023032401",
+        "2023020104",
+        "2022111802",
+        "2023020105",
+        "2022111803"
+      ],
+      "val": [
+        "2023020202",
+        "2023020101",
+        "2023020102"
+      ],
+      "test": [
+        "2022111801",
+        "2022111804",
+        "2023033003"
+      ]
+    }
+  },
+  "documents": {
+    "workflow": "/Users/amberlyteoh/Desktop/floodsight/docs/research-evidence.md",
+    "author_request": "/Users/amberlyteoh/Desktop/floodsight/docs/metadata-author-request.md",
+    "review_csv": "/Users/amberlyteoh/Desktop/floodsight/data/source_metadata.review.csv"
+  }
+}

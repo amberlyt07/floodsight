@@ -1,0 +1,155 @@
+{
+  "visual_only": {
+    "best_params": {
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "n_estimators": 100
+    },
+    "cv_f1_macro": 0.980953526830987,
+    "test_accuracy": 0.9964285714285714,
+    "test_f1_macro": 0.9952266874060466,
+    "test_precision_macro": 0.9922177237966712,
+    "test_recall_macro": 0.998286203941731,
+    "per_class": {
+      "low": {
+        "precision": 0.9894736842105263,
+        "recall": 1.0,
+        "f1-score": 0.9947089947089947,
+        "support": 94.0
+      },
+      "medium": {
+        "precision": 0.9871794871794872,
+        "recall": 1.0,
+        "f1-score": 0.9935483870967742,
+        "support": 77.0
+      },
+      "high": {
+        "precision": 1.0,
+        "recall": 0.9948586118251928,
+        "f1-score": 0.9974226804123711,
+        "support": 389.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        94,
+        0,
+        0
+      ],
+      [
+        0,
+        77,
+        0
+      ],
+      [
+        1,
+        1,
+        387
+      ]
+    ],
+    "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+    "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+  },
+  "weather_only": {
+    "best_params": {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "n_estimators": 100
+    },
+    "cv_f1_macro": 0.272239081067238,
+    "test_accuracy": 0.3607142857142857,
+    "test_f1_macro": 0.2596433300658653,
+    "test_precision_macro": 0.4026548672566372,
+    "test_recall_macro": 0.4258783204798629,
+    "per_class": {
+      "low": {
+        "precision": 0.2079646017699115,
+        "recall": 1.0,
+        "f1-score": 0.3443223443223443,
+        "support": 94.0
+      },
+      "medium": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 77.0
+      },
+      "high": {
+        "precision": 1.0,
+        "recall": 0.2776349614395887,
+        "f1-score": 0.4346076458752515,
+        "support": 389.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        94,
+        0,
+        0
+      ],
+      [
+        77,
+        0,
+        0
+      ],
+      [
+        281,
+        0,
+        108
+      ]
+    ],
+    "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+    "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+  },
+  "fused": {
+    "best_params": {
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "n_estimators": 300
+    },
+    "cv_f1_macro": 0.9218928137936475,
+    "test_accuracy": 0.9964285714285714,
+    "test_f1_macro": 0.9948673891972861,
+    "test_precision_macro": 0.9915611814345991,
+    "test_recall_macro": 0.998286203941731,
+    "per_class": {
+      "low": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 94.0
+      },
+      "medium": {
+        "precision": 0.9746835443037974,
+        "recall": 1.0,
+        "f1-score": 0.9871794871794872,
+        "support": 77.0
+      },
+      "high": {
+        "precision": 1.0,
+        "recall": 0.9948586118251928,
+        "f1-score": 0.9974226804123711,
+        "support": 389.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        94,
+        0,
+        0
+      ],
+      [
+        0,
+        77,
+        0
+      ],
+      [
+        0,
+        2,
+        387
+      ]
+    ],
+    "validation_protocol": "StratifiedGroupKFold by event_id (video_id fallback)",
+    "label_basis": "threshold-derived severity; not independently graded flood outcomes"
+  }
+}

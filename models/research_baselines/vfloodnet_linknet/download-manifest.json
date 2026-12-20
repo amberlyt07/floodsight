@@ -1,0 +1,38 @@
+{
+  "repository": "xmlyqing00/V-FloodNet",
+  "revision": "a0b9c2de193de188434220949f10da84e61844cb",
+  "archive_url": "https://huggingface.co/xmlyqing00/V-FloodNet/resolve/a0b9c2de193de188434220949f10da84e61844cb/records.zip",
+  "archive_member": {
+    "name": "records/link_efficientb4_model.pth",
+    "method": 8,
+    "crc": 283290354,
+    "compressed_size": 66882082,
+    "size": 72294975,
+    "offset": 365991501
+  },
+  "checkpoint_sha256": "ab073b386a30375e0947246dbfcbab5b23197056d8918841f6b7e2764add7440",
+  "checkpoint_bytes": 72294975,
+  "weights_modified": false,
+  "role": "External, frame-wise RGB water segmentation benchmark; not a YOLO before/after control",
+  "paper": "https://doi.org/10.1016/j.envsoft.2022.105586",
+  "usage": "Paper states code is open-source for academic research; no general redistribution license in repository.",
+  "state_dict_sha256": "257650a7577345d7028a6a37e261aa6b5320bfa4a5a078d560b1a4eebf4631c8",
+  "conversion": "Restricted weights-only load; copied original state tensors; no training",
+  "dependencies": {
+    "segmentation-models-pytorch": "0.2.1",
+    "efficientnet-pytorch": "0.6.3",
+    "timm": "0.4.12",
+    "pretrainedmodels": "0.7.4",
+    "munch": "4.0.0"
+  },
+  "conversion_checks": [
+    {
+      "maximum_absolute_output_difference": 0.0,
+      "bit_identical": true
+    },
+    {
+      "maximum_absolute_output_difference": 0.0,
+      "bit_identical": true
+    }
+  ]
+}

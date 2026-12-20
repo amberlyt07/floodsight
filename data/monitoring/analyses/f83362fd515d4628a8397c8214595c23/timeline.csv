@@ -1,0 +1,4 @@
+frame_index,elapsed_seconds,frame_time,coverage_pct,coverage_roll_mean,rate_of_change_pct_per_sec,model_risk,model_basis,rule_risk,rainfall_mm_per_hr,weather_status,weather_source,weather_time
+0,0.0,,64.5099043715847,64.5099043715847,0.0,high,visual_only,high,,unavailable,,
+1,0.5,,0.0,32.25495218579235,-129.0198087431694,medium,visual_only,medium,,unavailable,,
+2,1.0,,64.60333723653396,43.037747202706214,129.20667447306792,high,visual_only,high,,unavailable,,

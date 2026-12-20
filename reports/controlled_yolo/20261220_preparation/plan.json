@@ -1,0 +1,106 @@
+{
+  "kind": "controlled_yolo_target_plan",
+  "created_at": "2026-12-20T11:14:32.597419+00:00",
+  "purpose": "research",
+  "status": "prepared_waiting_for_evidence",
+  "blockers": [
+    "2022111801: event identity/evidence is unverified",
+    "2022111802: event identity/evidence is unverified",
+    "2022111803: event identity/evidence is unverified",
+    "2022111804: event identity/evidence is unverified",
+    "2022111805: event identity/evidence is unverified",
+    "2022111806: event identity/evidence is unverified",
+    "2022112001: event identity/evidence is unverified",
+    "2023020101: event identity/evidence is unverified",
+    "2023020102: event identity/evidence is unverified",
+    "2023020103: event identity/evidence is unverified",
+    "2023020104: event identity/evidence is unverified",
+    "2023020105: event identity/evidence is unverified",
+    "2023020106: event identity/evidence is unverified",
+    "2023020107: event identity/evidence is unverified",
+    "2023020108: event identity/evidence is unverified",
+    "2023020201: event identity/evidence is unverified",
+    "2023020202: event identity/evidence is unverified",
+    "2023032401: event identity/evidence is unverified",
+    "2023033001: event identity/evidence is unverified",
+    "2023033002: event identity/evidence is unverified",
+    "2023033003: event identity/evidence is unverified",
+    "An independent flood-capable YOLOv8n-seg source baseline and its source_manifest.json are required."
+  ],
+  "n_readable_frames": 3748,
+  "n_excluded": 1,
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.5.1",
+    "ultralytics": "8.4.117",
+    "numpy": "1.26.4",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "Pillow": "11.3.0",
+      "opencv-python": "4.10.0.84",
+      "torchvision": "0.20.1",
+      "PyYAML": "6.0.2",
+      "albumentations": "1.4.21"
+    }
+  },
+  "implementation_sha256": {
+    "/Users/amberlyteoh/Desktop/floodsight/src/research/controlled_yolo.py": "049c9431e02f161588f41aa2c105a7830e9574b9d338248d5ab7531153cc9cff",
+    "/Users/amberlyteoh/Desktop/floodsight/src/research/controlled_data.py": "6c2bf2481759a5417e4b0c44115b6a2262ee1cea45c8c871654bcb82c972edc5",
+    "/Users/amberlyteoh/Desktop/floodsight/src/data/masks.py": "49a9afc532b6722e3e1bffac12cf7fe5f3735c8f5c6edfb1ad6c202729b73e99",
+    "/Users/amberlyteoh/Desktop/floodsight/src/segmentation/eval_utils.py": "810e6c5375b1894cbb453ada09dc02871160fb227f9aa4d784452ef5079a13c6"
+  },
+  "target_manifest_sha256": "933bc896933bacb0fedd7ddadc107e601f73bf8cb89aafdef7f812dc331201f3",
+  "protocol_sha256": "ba0bdb7cc1f6a95fe7e2885194e8ecccb4208bf0c154ec1a3318d4197505c7d5",
+  "data_config": {
+    "frame_sample_rate_hz": 2.0,
+    "image_size": 640,
+    "flood_color_rgb": [
+      51,
+      221,
+      255
+    ],
+    "flood_color_tolerance": 0,
+    "other_class_colors_observed": {
+      "buildings": [
+        250,
+        50,
+        83
+      ],
+      "sky": [
+        61,
+        61,
+        245
+      ],
+      "plants": [
+        102,
+        255,
+        102
+      ],
+      "people_or_vehicles_a": [
+        92,
+        179,
+        162
+      ],
+      "people_or_vehicles_b": [
+        255,
+        96,
+        55
+      ]
+    },
+    "min_contour_area_px": 20,
+    "frame_subsample_stride": 4,
+    "split": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15,
+      "split_by": "video"
+    },
+    "augmentation": {
+      "horizontal_flip_prob": 0.5,
+      "brightness_contrast_prob": 0.3,
+      "brightness_limit": 0.2,
+      "contrast_limit": 0.2
+    }
+  },
+  "prior_test_exposure": "Historical video-level results have already been inspected; this protocol creates a new event-disjoint split and does not establish a pristine prospective holdout."
+}

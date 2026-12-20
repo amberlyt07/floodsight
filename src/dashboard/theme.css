@@ -1,0 +1,487 @@
+/* FloodSight dashboard theme — adapted from a React/Tailwind design reference
+   (dark teal flood-monitoring aesthetic) into CSS overrides for Streamlit's
+   own DOM. Colors/fonts/tokens below mirror the reference 1:1; layout is
+   necessarily reworked since Streamlit doesn't expose arbitrary markup. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --fs-background: 190 42% 8%;
+  --fs-foreground: 184 20% 91%;
+  --fs-card: 190 39% 11%;
+  --fs-card-border: 184 28% 19%;
+  --fs-border: 184 28% 18%;
+  --fs-muted: 190 31% 14%;
+  --fs-muted-foreground: 184 15% 59%;
+  --fs-primary: 177 66% 49%;
+  --fs-accent: 42 95% 62%;
+  --fs-destructive: 5 84% 62%;
+  --fs-radius: 0.5rem;
+  --fs-sans: 'Space Grotesk', ui-sans-serif, sans-serif;
+  --fs-mono: 'DM Mono', ui-monospace, monospace;
+}
+
+.stApp {
+  background:
+    radial-gradient(circle at 85% -10%, hsl(180 65% 21% / 0.22), transparent 32rem),
+    hsl(var(--fs-background));
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-sans);
+}
+
+section[data-testid="stSidebar"] {
+  background: hsl(var(--fs-card) / 0.96);
+  border-right: 1px solid hsl(var(--fs-border));
+}
+
+section[data-testid="stSidebar"] * {
+  color: hsl(var(--fs-foreground));
+}
+
+h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+  font-family: var(--fs-sans);
+  letter-spacing: -0.03em;
+  color: hsl(var(--fs-foreground));
+}
+
+/* Section labels / captions -> mono "eyebrow" treatment */
+[data-testid="stCaptionContainer"], .stCaption, small {
+  font-family: var(--fs-mono) !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--fs-muted-foreground)) !important;
+  font-size: 0.72rem !important;
+}
+
+/* Metric widgets -> mono numeric readouts on a bordered card */
+div[data-testid="stMetric"] {
+  background: hsl(var(--fs-card) / 0.84);
+  border: 1px solid hsl(var(--fs-card-border));
+  border-radius: var(--fs-radius);
+  padding: 14px 16px;
+}
+
+div[data-testid="stMetricLabel"] {
+  font-family: var(--fs-mono);
+  font-size: 0.68rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--fs-muted-foreground));
+}
+
+div[data-testid="stMetricValue"] {
+  font-family: var(--fs-mono);
+  letter-spacing: -0.04em;
+  color: hsl(var(--fs-foreground));
+}
+
+/* Buttons */
+.stButton > button {
+  font-family: var(--fs-sans);
+  background: hsl(var(--fs-primary) / 0.12);
+  border: 1px solid hsl(var(--fs-primary) / 0.55);
+  color: hsl(var(--fs-primary));
+  border-radius: var(--fs-radius);
+  font-weight: 600;
+}
+
+.stButton > button:hover {
+  background: hsl(var(--fs-primary) / 0.22);
+  border-color: hsl(var(--fs-primary));
+  color: hsl(var(--fs-foreground));
+}
+
+/* Sliders */
+div[data-testid="stSlider"] [role="slider"] {
+  background-color: hsl(var(--fs-primary));
+}
+div[data-baseweb="slider"] div[style*="background-color: rgb(255, 75, 75)"],
+div[data-testid="stSlider"] > div > div > div > div {
+  background: hsl(var(--fs-primary)) !important;
+}
+
+/* Select boxes / file uploader containers */
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stFileUploaderDropzone"] {
+  background: hsl(var(--fs-card) / 0.7) !important;
+  border-color: hsl(var(--fs-border)) !important;
+  border-radius: var(--fs-radius) !important;
+}
+
+/* Risk badge pills — mono, uppercase, bordered, tinted by severity */
+.fs-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  border-radius: var(--fs-radius);
+  padding: 12px;
+  font-family: var(--fs-sans);
+  text-align: center;
+  border: 1px solid currentColor;
+}
+
+.fs-badge .fs-badge-label {
+  font-family: var(--fs-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsl(var(--fs-muted-foreground));
+}
+
+.fs-badge .fs-badge-value {
+  font-family: var(--fs-mono);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.fs-badge-low {
+  color: hsl(var(--fs-primary));
+  background: hsl(var(--fs-primary) / 0.1);
+}
+
+.fs-badge-medium {
+  color: hsl(var(--fs-accent));
+  background: hsl(var(--fs-accent) / 0.1);
+}
+
+.fs-badge-high {
+  color: hsl(var(--fs-destructive));
+  background: hsl(var(--fs-destructive) / 0.1);
+}
+
+/* Live status dot, e.g. next to "Current weather" */
+.fs-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: hsl(var(--fs-primary));
+  box-shadow: 0 0 0 4px hsl(var(--fs-primary) / 0.15);
+  margin-right: 6px;
+}
+
+.fs-eyebrow {
+  font-family: var(--fs-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsl(var(--fs-muted-foreground));
+  margin-bottom: 2px;
+}
+
+/* ---- Command-centre overview: topbar, zone grid, metric tiles, panels ---- */
+
+.fs-topbar {
+  border-bottom: 1px solid hsl(var(--fs-border));
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.fs-page-title {
+  margin: 4px 0 0;
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-sans);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.fs-page-subtitle {
+  margin: 8px 0 0;
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 0.78rem;
+}
+
+.fs-section-title {
+  margin: 22px 0 4px;
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fs-section-note {
+  margin: 0 0 12px;
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 0.78rem;
+}
+
+.fs-zone-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.fs-zone-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid hsl(var(--fs-border));
+  background: hsl(var(--fs-card) / 0.72);
+  border-radius: var(--fs-radius);
+  padding: 13px 14px;
+}
+
+.fs-zone-card.fs-zone-selected {
+  border-color: hsl(var(--fs-primary) / 0.7);
+  background: linear-gradient(135deg, hsl(var(--fs-primary) / 0.13), hsl(var(--fs-card)));
+}
+
+.fs-zone-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fs-zone-name {
+  color: hsl(var(--fs-foreground));
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fs-zone-state {
+  margin-top: 4px;
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 0.68rem;
+}
+
+.fs-zone-bottom {
+  margin-top: 15px;
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.75rem;
+}
+
+.fs-zone-bottom span {
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-sans);
+  font-size: 0.65rem;
+}
+
+.fs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: var(--fs-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fs-pill-high { color: hsl(var(--fs-destructive)); background: hsl(var(--fs-destructive) / 0.08); }
+.fs-pill-medium { color: hsl(var(--fs-accent)); background: hsl(var(--fs-accent) / 0.08); }
+.fs-pill-low { color: hsl(var(--fs-primary)); background: hsl(var(--fs-primary) / 0.08); }
+
+.fs-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.fs-metric-card {
+  border: 1px solid hsl(var(--fs-card-border));
+  background: hsl(var(--fs-card) / 0.84);
+  border-radius: var(--fs-radius);
+  min-height: 118px;
+  padding: 16px;
+}
+
+.fs-metric-label {
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fs-metric-value {
+  margin-top: 16px;
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-mono);
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+}
+
+.fs-metric-value small {
+  margin-left: 3px;
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-sans);
+  font-size: 0.75rem;
+}
+
+.fs-metric-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.65rem;
+}
+
+.fs-panel {
+  border: 1px solid hsl(var(--fs-card-border));
+  background: hsl(var(--fs-card) / 0.84);
+  border-radius: var(--fs-radius);
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.fs-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid hsl(var(--fs-border));
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.fs-panel-title {
+  color: hsl(var(--fs-foreground));
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.fs-panel-meta {
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.62rem;
+}
+
+.fs-risk-kicker {
+  color: hsl(var(--fs-muted-foreground));
+  font-family: var(--fs-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fs-risk-number {
+  margin: 8px 0 0;
+  color: hsl(var(--fs-accent));
+  font-family: var(--fs-mono);
+  font-size: 3.2rem;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.fs-risk-number small {
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 1rem;
+  font-family: var(--fs-sans);
+}
+
+.fs-risk-caption {
+  margin-top: 10px;
+  color: hsl(var(--fs-foreground));
+  font-size: 0.78rem;
+}
+
+.fs-risk-caption span {
+  color: hsl(var(--fs-muted-foreground));
+}
+
+.fs-callout {
+  border: 1px solid currentColor;
+  border-radius: var(--fs-radius);
+  padding: 14px 16px;
+  margin: 6px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fs-callout-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.fs-callout-note {
+  margin-top: 4px;
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 0.72rem;
+}
+
+.fs-callout-value {
+  font-family: var(--fs-mono);
+  font-size: 1.6rem;
+}
+
+.fs-factor-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+
+.fs-factor-track {
+  height: 6px;
+  border-radius: 4px;
+  background: hsl(var(--fs-border));
+  overflow: hidden;
+}
+
+.fs-factor-fill {
+  height: 100%;
+  background: hsl(var(--fs-primary));
+  border-radius: 4px;
+}
+
+.fs-factor-pct {
+  font-family: var(--fs-mono);
+  text-align: right;
+  color: hsl(var(--fs-muted-foreground));
+}
+
+.fs-research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fs-research-tile {
+  border: 1px solid hsl(var(--fs-card-border));
+  background: hsl(var(--fs-muted) / 0.5);
+  border-radius: var(--fs-radius);
+  padding: 14px;
+  text-align: center;
+}
+
+.fs-research-value {
+  color: hsl(var(--fs-foreground));
+  font-family: var(--fs-mono);
+  font-size: 1.4rem;
+}
+
+.fs-research-label {
+  margin-top: 4px;
+  color: hsl(var(--fs-muted-foreground));
+  font-size: 0.68rem;
+}
+
+/* Native st.container(border=True, key=...) -> match panel styling.
+   Streamlit reuses the same data-testid for EVERY vertical block wrapper
+   (not just bordered ones), and :has(.marker) matches ancestors too (every
+   wrapper "has" a deeply-nested marker as a descendant) — so target the
+   stable st-key-<key> class Streamlit assigns instead. */
+.st-key-coverage-history-panel > div,
+.st-key-weather-forecast-panel > div {
+  border-color: hsl(var(--fs-card-border)) !important;
+  background: hsl(var(--fs-card) / 0.84) !important;
+  border-radius: var(--fs-radius) !important;
+}

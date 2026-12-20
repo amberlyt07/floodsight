@@ -1,0 +1,40 @@
+# Fixed preparation defaults. Change settings only in a NEW plan.
+purpose: research
+architecture: yolov8n-seg
+source_seed: 42
+split_seed: 42
+target_seeds: [42, 43, 44]
+train_stride: 4
+training:
+  epochs: 20
+  batch: 16
+  imgsz: 640
+  device: cpu
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  patience: 15
+  amp: false
+augmentation:
+  fliplr: 0.5
+  flipud: 0.0
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.2
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  shear: 0.0
+  perspective: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+evaluation:
+  conf: 0.25
+  iou: 0.7
+  max_det: 300
+  augment: false
+  rect: true
+  retina_masks: false

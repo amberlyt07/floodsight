@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20",
+  "status": "preparation_complete_waiting_for_evidence",
+  "readable_pairs": 3748,
+  "excluded_unreadable_pairs": 1,
+  "unverified_event_rows": 21,
+  "target_seeds": [
+    42,
+    43,
+    44
+  ],
+  "automated_tests": {
+    "passed": 52,
+    "warnings": 15
+  },
+  "real_one_epoch_source_and_target_lifecycle": "passed_on_synthetic_images_only",
+  "initialization_matches_frozen_parameters": true,
+  "deployment_model_hashes_unchanged": true,
+  "real_research_training_started": false,
+  "blockers": [
+    "Verified target event identities",
+    "Reviewed independent source flood segmentation data and source-trained YOLO baseline"
+  ],
+  "guide": "/Users/amberlyteoh/Desktop/floodsight/docs/controlled-yolo-experiment.md"
+}

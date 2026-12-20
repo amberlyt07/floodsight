@@ -1,0 +1,4 @@
+frame_index,elapsed_seconds,frame_time,coverage_pct,coverage_roll_mean,rate_of_change_pct_per_sec,model_risk,model_basis,rule_risk,rainfall_mm_per_hr,weather_status,weather_source,weather_time
+0,0.002,2026-10-31T07:52:10.083654+00:00,64.74507220921156,64.74507220921156,0.0,high,visual_only,high,,unavailable,,
+1,0.522,2026-10-31T07:52:10.604089+00:00,64.74507220921156,64.74507220921156,0.0,high,visual_only,high,,unavailable,,
+2,1.043,2026-10-31T07:52:11.124735+00:00,64.74507220921156,64.74507220921156,0.0,high,visual_only,high,,unavailable,,
